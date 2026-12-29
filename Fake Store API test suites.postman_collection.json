@@ -1,0 +1,1510 @@
+{
+  "info": {
+    "_postman_id": "9c802042-01fa-4570-97e4-53aeebf537fd",
+    "name": "Fake Store API test suites",
+    "description": "Because Fake Store API is a mock API with non-persistent CRUD operations, validation focused primarily on request handling, response behavior, payload structure, and error handling rather than true database persistence.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "54461106",
+    "_collection_link": "https://go.postman.co/collection/54461106-9c802042-01fa-4570-97e4-53aeebf537fd?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Smoke",
+      "item": [
+        {
+          "name": "Valid Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 201\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is an object\", () => {",
+                  "    pm.expect(response).to.be.an(\"object\");",
+                  "})",
+                  "",
+                  "pm.test(\"Response contains token\", () => {",
+                  "    pm.expect(response).to.have.property(\"token\");",
+                  "});",
+                  "",
+                  "pm.test(\"Token is not empty\", () => {",
+                  "    pm.expect(response.token).to.be.a(\"string\").and.to.not.be.empty;",
+                  "    pm.environment.set(\"token\", response.token);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"username\": {{validUsername}},\r\n\"password\": {{validPassword}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an array\", () => {\r",
+                  "    pm.expect(response).to.be.an('array');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products list is not empty\", () => {\r",
+                  "    pm.expect(response).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create valid product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json()\r",
+                  "\r",
+                  "pm.test(\"Status code is 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", () => {\r",
+                  "    pm.expect(response).to.be.an('object');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product has ID\", () => {\r",
+                  "    pm.expect(response).to.not.be.empty;\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 21,\r\n  \"title\": \"test\",\r\n  \"price\": 0.1,\r\n  \"description\": \"test\",\r\n  \"category\": \"test\",\r\n  \"image\": \"http://example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Valid Product By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", () => {\r",
+                  "    pm.expect(response).to.be.an('object').and.to.not.be.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Product has id\", () => {\r",
+                  " pm.expect(response).to.have.property('id');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned correct product\", () => {\r",
+                  "    const productId = Number(pm.environment.get(\"productId\"));\r",
+                  "    pm.expect(response.id).to.equal(productId);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/{{productId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create valid cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", () => {\r",
+                  "    pm.expect(response).to.be.an('object').and.to.not.be.empty;\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Cart has ID\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"id\": 21,\r\n\"userId\": {{userId}},\r\n\"products\": [\r\n{\r\n    \"productId\": {{productId}},\r\n    \"quantity\": 1\r\n}\r\n]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/carts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get valid cart by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Response is an object\", () => {\r",
+                  "    pm.expect(response).to.be.an('object').and.to.not.be.empty;\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Cart has ID\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Cart has user ID\", () => {\r",
+                  "    pm.expect(response).to.have.property('userId');\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Returned correct cart\", () => {\r",
+                  "    const cartId = Number(pm.environment.get(\"cartId\"));\r",
+                  "    pm.expect(response.id).to.equal(cartId);\r",
+                  "});\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/carts/{{cartId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Regression",
+      "item": [
+        {
+          "name": "Valid Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const response = pm.response.json();",
+                  "",
+                  "pm.test(\"Status code is 201\", () => {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test(\"Response time is below 2000ms\", () => {",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is an non empty object\", () => {",
+                  "    pm.expect(response).to.be.an(\"object\").and.not.to.be.empty;",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains token\", () => {",
+                  "    pm.expect(response).to.have.property(\"token\");",
+                  "});",
+                  "",
+                  "pm.test(\"Token is a non empty string\", () => {",
+                  "    pm.expect(response.token).to.be.a(\"string\").and.length.to.be.above(0);",
+                  "});",
+                  "",
+                  "",
+                  "",
+                  ""
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": {{validUsername}},\r\n  \"password\": {{validPassword}}\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with invalid username",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseText = pm.response.text();\r",
+                  "\r",
+                  "pm.test(\"Status code is 401\", () => {\r",
+                  "    pm.response.to.have.status(401);   \r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);   \r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct error message is returned\", () => {\r",
+                  "    pm.expect(responseText).to.include(\"username or password is incorrect\");\r",
+                  "});\r",
+                  "\r",
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"invalidUser\",\r\n  \"password\": \"Test123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with invalid password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseText = pm.response.text();\r",
+                  "\r",
+                  "pm.test(\"Status code is 401\", () => {\r",
+                  "    pm.response.to.have.status(401);   \r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);   \r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct error message is returned\", () => {\r",
+                  "    pm.expect(responseText).to.include(\"username or password is incorrect\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"invalidUser\",\r\n  \"password\": \"Test123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Login with empty password",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const responseText = pm.response.text();\r",
+                  "\r",
+                  "pm.test(\"Status code is 400\", () => {\r",
+                  "    pm.response.to.have.status(400);   \r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);   \r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Correct error message is returned\", () => {\r",
+                  "    pm.expect(responseText).to.include(\"username and password are not provided in JSON format\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"username\": \"invalidUser\",\r\n  \"password\": \"\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all products",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"First product contains valid key fields\", () => {\r",
+                  "    pm.expect(response[0]).to.have.property('id');\r",
+                  "    pm.expect(response[0]).to.have.property(\"title\");\r",
+                  "    pm.expect(response[0]).to.have.property(\"price\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First product id is valid\", () => {\r",
+                  "    pm.expect(response[0].id).to.be.a('number');\r",
+                  "    pm.expect(response[0].id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First product title is valid\", () => {\r",
+                  "    pm.expect(response[0].title).to.be.a('string');\r",
+                  "    pm.expect(response[0].title).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First product price is valid\", () => {\r",
+                  "pm.expect(response[0].price).to.be.a('number');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Valid Product By ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Product contains valid key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"title\");\r",
+                  "    pm.expect(response).to.have.property(\"price\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title is valid\", () => {\r",
+                  "    pm.expect(response.title).to.be.a('string');\r",
+                  "    pm.expect(response.title).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Price is valid\", () => {\r",
+                  "    pm.expect(response.price).to.be.a('number');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned expected product\", () => {\r",
+                  "    const productId = Number(pm.environment.get(\"productId\"));\r",
+                  "    pm.expect(response.id).to.equal(productId);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/products/{{productId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Valid Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Product contains key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"title\");\r",
+                  "    pm.expect(response).to.have.property(\"price\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title is valid\", () => {\r",
+                  "    pm.expect(response.title).to.be.a('string');\r",
+                  "    pm.expect(response.title).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Price is valid\", () => {\r",
+                  "    pm.expect(response.price).to.be.a('number');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned product key data matches request\", () => {\r",
+                  "    pm.expect(response.id).to.equal(21);\r",
+                  "    pm.expect(response.title).to.equal(\"test\");\r",
+                  "    pm.expect(response.price).to.equal(0.1);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"id\": 21,\r\n  \"title\": \"test\",\r\n  \"price\": 0.1,\r\n  \"description\": \"test\",\r\n  \"category\": \"test\",\r\n  \"image\": \"http://example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update existing product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Product contains valid key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"title\");\r",
+                  "    pm.expect(response).to.have.property(\"price\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title is valid\", () => {\r",
+                  "    pm.expect(response.title).to.be.a('string');\r",
+                  "    pm.expect(response.title).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Price is valid\", () => {\r",
+                  "    pm.expect(response.price).to.be.a('number');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Updates expected product\", () => {\r",
+                  "  const productId = Number(pm.environment.get(\"productId\"));\r",
+                  "  pm.expect(response.id).to.equal(productId);\r",
+                  "})\r",
+                  "\r",
+                  "pm.test(\"Updated fields matches request\", () => {\r",
+                  "    pm.expect(response.title).to.equal(\"testput\");\r",
+                  "    pm.expect(response.price).to.equal(0.2);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"title\": \"testput\",\r\n  \"price\": 0.2\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products/{{productId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Existing Product",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Product contains key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"title\");\r",
+                  "    pm.expect(response).to.have.property(\"price\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Title is valid\", () => {\r",
+                  "    pm.expect(response.title).to.be.a('string');\r",
+                  "    pm.expect(response.title).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Price is valid\", () => {\r",
+                  "    pm.expect(response.price).to.be.a('number');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned expected product\", () => {\r",
+                  "    const productId = Number(pm.environment.get(\"productId\"));\r",
+                  "    pm.expect(response.id).to.equal(productId);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/products/{{productId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "products",
+                "{{productId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create valid cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Cart contains valid key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"userId\");\r",
+                  "    pm.expect(response).to.have.property(\"products\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User id is valid\", () => {\r",
+                  "    pm.expect(response.userId).to.be.a('number');\r",
+                  "    pm.expect(response.userId).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products are valid\", () => {\r",
+                  "    pm.expect(response.products).to.be.an('array');\r",
+                  "    pm.expect(response.products.length).to.be.above(0);\r",
+                  "    response.products.forEach(product => {\r",
+                  "        pm.expect(product).to.have.property('productId');\r",
+                  "        pm.expect(product).to.have.property('quantity');\r",
+                  "        pm.expect(product.productId).to.be.a('number');\r",
+                  "        pm.expect(product.quantity).to.be.a('number');\r",
+                  "        });\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned cart data matches request\", () => {\r",
+                  "    pm.expect(response.id).to.equal(11);\r",
+                  "    const userId = Number(pm.environment.get(\"userId\"));\r",
+                  "    pm.expect(response.userId).to.equal(userId);\r",
+                  "    const productId = Number(pm.environment.get(\"productId\"));\r",
+                  "    pm.expect(response.products[0].productId).to.equal(productId);\r",
+                  "    pm.expect(response.products[0].quantity).to.equal(1);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"id\": 11,\r\n\"userId\": {{userId}},\r\n\"products\": [\r\n{\r\n    \"productId\": {{productId}},\r\n    \"quantity\": 1\r\n}\r\n]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/carts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get valid cart by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Cart contains valid key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"userId\");\r",
+                  "    pm.expect(response).to.have.property(\"products\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User id is valid\", () => {\r",
+                  "    pm.expect(response.userId).to.be.a('number');\r",
+                  "    pm.expect(response.userId).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products are valid\", () => {\r",
+                  "    pm.expect(response.products).to.be.an('array');\r",
+                  "    pm.expect(response.products.length).to.be.above(0);\r",
+                  "    response.products.forEach(product => {\r",
+                  "        pm.expect(product).to.have.property('productId');\r",
+                  "        pm.expect(product).to.have.property('quantity');\r",
+                  "        pm.expect(product.productId).to.be.a('number');\r",
+                  "        pm.expect(product.quantity).to.be.a('number');\r",
+                  "        });\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned expected cart\", () => {\r",
+                  "    const cartId = Number(pm.environment.get(\"cartId\"));\r",
+                  "    pm.expect(response.id).to.equal(cartId);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/carts/{{cartId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update existing cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Cart contains valid key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"products\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products are valid\", () => {\r",
+                  "    pm.expect(response.products).to.be.an('array');\r",
+                  "    pm.expect(response.products.length).to.be.above(0);\r",
+                  "    response.products.forEach(product => {\r",
+                  "        pm.expect(product).to.have.property('productId');\r",
+                  "        pm.expect(product).to.have.property('quantity');\r",
+                  "        pm.expect(product.productId).to.be.a('number');\r",
+                  "        pm.expect(product.quantity).to.be.a('number');\r",
+                  "        });\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Updates expected cart\", () => {\r",
+                  "    const cartId = Number(pm.environment.get(\"cartId\"));\r",
+                  "    pm.expect(response.id).to.equal(cartId);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Updated fields matches request\", () => {\r",
+                  "    const expectedProducts = [\r",
+                  "        {productId: 1, quantity: 4},\r",
+                  "        {productId: 5, quantity: 6}\r",
+                  "        ];\r",
+                  "        pm.expect(response.products).to.deep.equal(expectedProducts);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"products\": [\r\n        {\r\n            \"productId\": 1,\r\n            \"quantity\": 4\r\n        },\r\n        {\r\n            \"productId\": 5,\r\n            \"quantity\": 6\r\n        }\r\n    ],\r\n    \"__v\": 0\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/carts/{{cartId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete existing cart",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"Cart contains key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"userId\");\r",
+                  "    pm.expect(response).to.have.property(\"products\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User id is valid\", () => {\r",
+                  "    pm.expect(response.userId).to.be.a('number');\r",
+                  "    pm.expect(response.userId).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Products are valid\", () => {\r",
+                  "    pm.expect(response.products).to.be.an('array');\r",
+                  "    pm.expect(response.products.length).to.be.above(0);\r",
+                  "    response.products.forEach(product => {\r",
+                  "        pm.expect(product).to.have.property('productId');\r",
+                  "        pm.expect(product).to.have.property('quantity');\r",
+                  "        pm.expect(product.productId).to.be.a('number');\r",
+                  "        pm.expect(product.quantity).to.be.a('number');\r",
+                  "        });\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned expected cart\", () => {\r",
+                  "    const cartId = Number(pm.environment.get(\"cartId\"));\r",
+                  "    pm.expect(response.id).to.equal(cartId);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/carts/{{cartId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "carts",
+                "{{cartId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get all users",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"First user contains valid key fields\", () => {\r",
+                  "    pm.expect(response[0]).to.have.property('id');\r",
+                  "    pm.expect(response[0]).to.have.property(\"email\");\r",
+                  "    pm.expect(response[0]).to.have.property(\"username\");\r",
+                  "    pm.expect(response[0]).to.have.property(\"password\");\r",
+                  "    pm.expect(response[0]).to.have.property(\"name\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First user id is valid\", () => {\r",
+                  "    pm.expect(response[0].id).to.be.a('number');\r",
+                  "    pm.expect(response[0].id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First user email is valid\", () => {\r",
+                  "    pm.expect(response[0].email).to.be.a('string');\r",
+                  "    pm.expect(response[0].email).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First user username is valid\", () => {\r",
+                  "    pm.expect(response[0].username).to.be.a('string');\r",
+                  "    pm.expect(response[0].username).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First user password is valid\", () => {\r",
+                  "    pm.expect(response[0].password).to.be.a('string');\r",
+                  "    pm.expect(response[0].password).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First user name is valid\", () => {\r",
+                  "    pm.expect(response[0].name).to.be.an('object');\r",
+                  "    pm.expect(response[0].name).to.not.be.empty;\r",
+                  "    pm.expect(response[0].name).to.have.property(\"firstname\");\r",
+                  "    pm.expect(response[0].name.firstname).to.be.a('string');\r",
+                  "    pm.expect(response[0].name.firstname).to.have.length.above(0);\r",
+                  "    pm.expect(response[0].name).to.have.property(\"lastname\");\r",
+                  "    pm.expect(response[0].name.lastname).to.be.a('string');\r",
+                  "    pm.expect(response[0].name.lastname).to.have.length.above(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get valid user by ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"User contains valid key fields\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response).to.have.property(\"email\");\r",
+                  "    pm.expect(response).to.have.property(\"username\");\r",
+                  "    pm.expect(response).to.have.property(\"password\");\r",
+                  "    pm.expect(response).to.have.property(\"name\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User id is valid\", () => {\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User email is valid\", () => {\r",
+                  "    pm.expect(response.email).to.be.a('string');\r",
+                  "    pm.expect(response.email).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User username is valid\", () => {\r",
+                  "    pm.expect(response.username).to.be.a('string');\r",
+                  "    pm.expect(response.username).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User password is valid\", () => {\r",
+                  "    pm.expect(response.password).to.be.a('string');\r",
+                  "    pm.expect(response.password).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"User name is valid\", () => {\r",
+                  "    pm.expect(response.name).to.be.an('object');\r",
+                  "    pm.expect(response.name).to.not.be.empty;\r",
+                  "    pm.expect(response.name).to.have.property(\"firstname\");\r",
+                  "    pm.expect(response.name.firstname).to.be.a('string');\r",
+                  "    pm.expect(response.name.firstname).to.have.length.above(0);\r",
+                  "    pm.expect(response.name).to.have.property(\"lastname\");\r",
+                  "    pm.expect(response.name.lastname).to.be.a('string');\r",
+                  "    pm.expect(response.name.lastname).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Returned expected user\", () => {\r",
+                  "    const userId = Number(pm.environment.get(\"userId\"));\r",
+                  "    pm.expect(response.id).to.equal(userId);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/users/{{userId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create valid user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "pm.test(\"User contains valid id\", () => {\r",
+                  "    pm.expect(response).to.have.property('id');\r",
+                  "    pm.expect(response.id).to.be.a('number');\r",
+                  "    pm.expect(response.id).to.be.above(0);\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"username\": \"test\",\r\n\"email\": \"test01@yopmail.com\",\r\n\"password\": \"Test123!\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update existing user",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Status code is 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response time is below 2000ms\", () => {\r",
+                  "    pm.expect(pm.response.responseTime).to.be.below(2000);\r",
+                  "    });\r",
+                  "\r",
+                  "\r",
+                  "pm.test(\"User email is valid\", () => {\r",
+                  "    pm.expect(response.email).to.be.a('string');\r",
+                  "    pm.expect(response.email).to.have.length.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Updated fields matches request\", () => {\r",
+                  "    pm.expect(response.email).to.equal(\"test01@yopmail.com\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n\"email\": \"test01@yopmail.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{userId}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "users",
+                "{{userId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "longProductTitle",
+      "value": ""
+    },
+    {
+      "key": "ProductTitle",
+      "value": ""
+    },
+    {
+      "key": "productPrice",
+      "value": ""
+    }
+  ]
+}
